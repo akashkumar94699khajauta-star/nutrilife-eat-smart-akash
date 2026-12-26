@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriLife - Eat Smart, Live Better</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+<header class="main-header">
+    <nav class="navbar">
+
+        <a href="#" class="logo">
+            Nutri<span>Life.</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#">Home</a></li>
+            <li><a href="#nutrition">Nutrition</a></li>
+            <li><a href="#bmi">BMI Calculator</a></li>
+            <li><a href="#calories">Calories</a></li>
+            <li><a href="#diet">Diet Plans</a></li>
+            <li><a href="#recipes">Recipes</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <a href="#account">Login</a>
+            
+        </ul>
+
+    </nav>
+</header>
+
+
+<!-- Health Dashboard -->
+<section class="health-dashboard" id="healthDashboard">
+
+    <h2>📊 My Health Dashboard</h2>
+    <p>Track your daily health progress!</p>
+
+    <div class="health-dashboard-container">
+
+        <!-- Water Intake -->
+        <div class="health-dashboard-card"
+             onclick="openWaterTracker()"
+             style="cursor:pointer;">
+            <h3>💧 Water Intake</h3>
+            <h2><span id="dashWater">0</span> / 8</h2>
+            <p>Glasses Today</p>
+        </div>
+
+        
+<!-- BMI -->
+<div class="health-dashboard-card"
+     onclick="openBMICalculator()"
+     style="cursor:pointer;">
+
+    <h3>⚖️ BMI</h3>
+    <h2 id="dashBMI">--</h2>
+    <p>Your BMI Result</p>
+
+</div>
+
+<!-- Calories -->
+<div class="health-dashboard-card"
+     onclick="openCalorieCalculator()"
+     style="cursor:pointer;">
+
+    <h3>🔥 Calories</h3>
+    <h2 id="dashCalories">--</h2>
+    <p>Daily Calories</p>
+
+</div>
+
+<!-- Achievements -->
+<div class="health-dashboard-card"
+     onclick="openAchievements()"
+     style="cursor:pointer;">
+
+    <h3>🏆 Achievements</h3>
+    <h2 id="dashAchievements">0</h2>
+    <p>Badges Unlocked</p>
+
+</div>
+
+        <!-- Sleep Tracker -->
+        <div class="health-dashboard-card"
+             onclick="openSleepTracker()"
+             style="cursor:pointer;">
+            <h3>😴 Sleep Tracker</h3>
+            <h2 id="dashSleep">0 / 8</h2>
+            <p>Hours Slept Today</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Eat Healthy, Stay Healthy!</h1>
+
+            <p>
+                Discover the power of good nutrition.
+                Build healthy habits and live a better life.
+            </p>
+
+            <button>Explore Nutrition</button>
+        </div>
+    </section>
+
+<!-- Nutrition Section -->
+<section class="nutrition" id="nutrition">
+
+    <h2>Explore Healthy Nutrition</h2>
+    <p class="section-desc">
+        Learn about essential nutrients for a healthy lifestyle.
+    </p>
+
+    <div class="nutrition-container">
+
+        <div class="nutrition-card">
+            <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=500" alt="Protein foods">
+            <h3>Protein</h3>
+            <p>Build muscles and repair body tissues with protein-rich foods.</p>
+        </div>
+
+        <div class="nutrition-card">
+            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500" alt="Healthy food">
+            <h3>Carbohydrates</h3>
+            <p>Get energy for your daily activities through healthy carbs.</p>
+        </div>
+
+        <div class="nutrition-card">
+            <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500" alt="Healthy fats">
+            <h3>Healthy Fats</h3>
+            <p>Support your body with healthy fats from nuts and oils.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- BMI Calculator -->
+<section class="bmi-section" id="bmi">
+
+    <h2>BMI Calculator</h2>
+    <p>Check your Body Mass Index</p>
+
+    <div class="bmi-box">
+
+        <div class="calorie-box"></div>
+        <label>Enter Your Weight (kg)</label>
+        <input type="number" id="weight" placeholder="Example: 65">
+
+        <label>Enter Your Height (cm)</label>
+        <input type="number" id="height" placeholder="Example: 170">
+
+        <button onclick="calculateBMI()">Calculate BMI</button>
+        <button type="button" onclick="backToDashboard()">
+    Back to Dashboard
+</button>
+
+        <div id="result"></div>
+
+    </div>
+
+</section>
+
+    <!-- Calorie Calculator -->
+
+<!-- Calorie Calculator -->
+<section class="calorie-section" id="calories" style="display:none;">
+
+    <h2>🔥 Daily Calories Calculator</h2>
+    <p>Calculate your estimated daily calorie needs.</p>
+
+    <div class="calorie-box">
+
+        <label>Enter Your Age</label>
+        <input type="number" id="age" placeholder="Example: 21">
+
+        <label>Select Gender</label>
+        <select id="gender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+        </select>
+
+        <label>Enter Your Weight (kg)</label>
+        <input type="number" id="calWeight" placeholder="Example: 65">
+
+        <label>Enter Your Height (cm)</label>
+        <input type="number" id="calHeight" placeholder="Example: 170">
+
+        <label>Activity Level</label>
+        <select id="activity">
+            <option value="1.2">Sedentary</option>
+            <option value="1.375">Lightly Active</option>
+            <option value="1.55">Moderately Active</option>
+            <option value="1.725">Very Active</option>
+            <option value="1.9">Extra Active</option>
+        </select>
+
+        <button type="button" onclick="calculateCalories()">
+            Calculate Calories
+        </button>
+
+        <div id="calorieResult"></div>
+
+        <button type="button" onclick="backToDashboard()">
+            Back to Dashboard
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- Water Intake Tracker -->
+ <section id="waterTracker" class="water-section" style="display:none;">
+
+    <div class="water-container">
+
+        <h2>💧 Water Intake Tracker</h2>
+        <p>Track your daily water intake and stay hydrated!</p>
+
+        <h3>Daily Goal: 8 Glasses</h3>
+
+        <h1>
+            <span id="waterCount">0</span> / 8
+        </h1>
+
+        <h3>
+            <span id="waterML">0</span> ml
+        </h3>
+
+        <button onclick="addWaterGlass()">➕ Add Glass</button>
+        <button onclick="removeWaterGlass()">➖ Remove Glass</button>
+
+        <div class="water-progress">
+            <div id="waterProgress"></div>
+        </div>
+
+        <p id="waterPercentage">0% Completed</p>
+
+        <h3 id="waterMessage">Start drinking water! 💧</h3>
+
+        <div id="waterCelebration" style="display:none;">
+            🎉 Congratulations! Daily Goal Completed!
+        </div>
+
+        <h3>🔔 Water Reminder</h3>
+
+        <label>
+            <input type="checkbox" id="waterReminderToggle">
+            Enable Hourly Reminder
+        </label>
+
+        <p id="reminderStatus">🔴 Reminder is OFF</p>
+
+        <button type="button" onclick="backToDashboard()">
+            Back to Dashboard
+        </button>
+
+    </div>
+
+</section>
+ 
+<!-- Health Achievements -->
+<div class="achievement-section">
+
+    <h2>🏆 Health Achievements</h2>
+    <p>Complete your daily water goals and unlock badges!</p>
+
+    <div class="achievement-container">
+
+        <div class="achievement-card" id="badge1">
+            <h2>💧</h2>
+            <h3>Water Starter</h3>
+            <p>Complete 1 Day Goal</p>
+            <span>🔒 Locked</span>
+        </div>
+
+        <div class="achievement-card" id="badge7">
+            <h2>🥉</h2>
+            <h3>7 Day Champ</h3>
+            <p>Complete 7 Days Goal</p>
+            <span>🔒 Locked</span>
+        </div>
+
+        <div class="achievement-card" id="badge30">
+            <h2>🥈</h2>
+            <h3>30 Day Master</h3>
+            <p>Complete 30 Days Goal</p>
+            <span>🔒 Locked</span>
+        </div>
+
+        <div class="achievement-card" id="badge100">
+            <h2>👑</h2>
+            <h3>Health Legend</h3>
+            <p>Complete 100 Days Goal</p>
+            <span>🔒 Locked</span>
+        </div>
+
+    </div>
+</div>
+
+<!-- Daily Health Challenges -->
+<div class="challenge-section">
+
+    <h2>🔥 Daily Health Challenges</h2>
+    <p>Complete your daily challenges and earn points!</p>
+
+    <div class="challenge-points">
+        🏆 Total Points:
+        <span id="challengePoints">0</span>
+    </div>
+
+    <div class="challenge-container">
+
+        <div class="challenge-card">
+            <h3>💧 Water Challenge</h3>
+            <p>Drink 8 Glasses of Water</p>
+            <p>50 Points</p>
+            <button onclick="completeChallenge('water', 50)">
+                Complete Challenge
+            </button>
+            <span id="waterChallengeStatus">🔒 Pending</span>
+        </div>
+
+        <div class="challenge-card">
+            <h3>🚶 Walking Challenge</h3>
+            <p>Walk 5000 Steps</p>
+            <p>30 Points</p>
+            <button onclick="completeChallenge('walk', 30)">
+                Complete Challenge
+            </button>
+            <span id="walkChallengeStatus">🔒 Pending</span>
+        </div>
+
+        <div class="challenge-card">
+            <h3>🥗 Healthy Food Challenge</h3>
+            <p>Eat Healthy Food Today</p>
+            <p>20 Points</p>
+            <button onclick="completeChallenge('food', 20)">
+                Complete Challenge
+            </button>
+            <span id="foodChallengeStatus">🔒 Pending</span>
+        </div>
+
+    </div>
+</div>
+
+</div>
+</section>
+
+<!-- Water Streak Counter -->
+<div class="water-streak">
+
+    <h2>🔥 Water Goal Streak</h2>
+
+    <div class="streak-container">
+
+        <div class="streak-box">
+            <h3>🔥 Current Streak</h3>
+            <h1 id="currentStreak">0</h1>
+            <p>Days</p>
+        </div>
+
+        <div class="streak-box">
+            <h3>🏆 Best Streak</h3>
+            <h1 id="bestStreak">0</h1>
+            <p>Days</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- Water Goal Calendar -->
+<div class="water-calendar">
+    <h2>📅 Monthly Water Goal Calendar</h2>
+
+    <div class="calendar-header">
+        <button onclick="changeWaterMonth(-1)">❮</button>
+        <h3 id="calendarMonth"></h3>
+        <button onclick="changeWaterMonth(1)">❯</button>
+    </div>
+
+    <div class="calendar-grid" id="waterCalendar"></div>
+
+    <p>🟢 Goal Completed</p>
+    <p>🔴 Goal Not Completed</p>
+</div>
+
+<!-- Diet Plans Section -->
+<section class="diet-section" id="diet">
+
+    <h2>Healthy Diet Plans</h2>
+    <p class="section-desc">Choose a healthy lifestyle for your goals.</p>
+
+    <div class="diet-container">
+
+        <div class="diet-card">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500" alt="Weight loss healthy food">
+            <h3>Weight Loss</h3>
+            <p>Focus on balanced meals, vegetables, fruits and healthy portions.</p>
+            <button onclick="showDiet('weight')">View Plan</button>
+        </div>
+
+        <div class="diet-card">
+            <img src="https://images.unsplash.com/photo-1546483875-ad9014c88eba?w=500" alt="Muscle building food">
+            <h3>Muscle Gain</h3>
+            <p>Include protein-rich foods and enough calories to support training.</p>
+            <button onclick="showDiet('muscle')">View Plan</button>
+        </div>
+
+        <div class="diet-card">
+            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500" alt="Balanced diet">
+            <h3>Balanced Diet</h3>
+            <p>Enjoy a variety of nutritious foods for everyday wellness.</p>
+            <button onclick="showDiet('balanced')">View Plan</button>
+        </div>
+
+    </div>
+
+    <div id="dietResult"></div>
+
+
+<!-- Health Achievements -->
+<div class="achievement-section">
+
+    <h2>🏆 Health Achievements</h2>
+    <p>Complete your daily water goals and unlock badges!</p>
+
+    <div class="achievement-container">
+
+        <div class="achievement-card" id="badge1">
+            <h2>💧</h2>
+            <h3>Water Starter</h3>
+            <p>Complete 1 Day Goal</p>
+            <span>🔒 Locked</span>
+        </div>
+
+        <div class="achievement-card" id="badge7">
+            <h2>🥉</h2>
+            <h3>7 Day Champ</h3>
+            <p>Complete 7 Days Goal</p>
+            <span>🔒 Locked</span>
+        </div>
+
+        <div class="achievement-card" id="badge30">
+            <h2>🥈</h2>
+            <h3>30 Day Master</h3>
+            <p>Complete 30 Days Goal</p>
+            <span>🔒 Locked</span>
+        </div>
+
+        <div class="achievement-card" id="badge100">
+            <h2>👑</h2>
+            <h3>Health Legend</h3>
+            <p>Complete 100 Days Goal</p>
+            <span>🔒 Locked</span>
+        </div>
+
+    </div>
+</div>
+
+<!-- Daily Health Challenges -->
+<div class="challenge-section">
+
+    <h2>🔥 Daily Health Challenges</h2>
+    <p>Complete your daily challenges and earn points!</p>
+
+    <div class="challenge-points">
+        🏆 Total Points:
+        <span id="challengePoints">0</span>
+    </div>
+
+    <div class="challenge-container">
+
+        <div class="challenge-card">
+            <h3>💧 Water Challenge</h3>
+            <p>Drink 8 Glasses of Water</p>
+            <p>50 Points</p>
+            <button onclick="completeChallenge('water', 50)">
+                Complete Challenge
+            </button>
+            <span id="waterChallengeStatus">🔒 Pending</span>
+        </div>
+
+        <div class="challenge-card">
+            <h3>🚶 Walking Challenge</h3>
+            <p>Walk 5000 Steps</p>
+            <p>30 Points</p>
+            <button onclick="completeChallenge('walk', 30)">
+                Complete Challenge
+            </button>
+            <span id="walkChallengeStatus">🔒 Pending</span>
+        </div>
+
+        <div class="challenge-card">
+            <h3>🥗 Healthy Food Challenge</h3>
+            <p>Eat Healthy Food Today</p>
+            <p>20 Points</p>
+            <button onclick="completeChallenge('food', 20)">
+                Complete Challenge
+            </button>
+            <span id="foodChallengeStatus">🔒 Pending</span>
+        </div>
+
+    </div>
+</div>
+
+<!-- Back to Dashboard -->
+<button type="button" onclick="backToDashboard()">
+    Back to Dashboard
+</button>
+</div>
+
+
+</section>
+
+
+<div style="
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+    margin: 25px auto;
+    text-align: center;
+">
+
+    <button class="filter-btn" onclick="filterRecipes('breakfast', this)">
+        🥣 Breakfast
+    </button>
+
+    <button class="filter-btn" onclick="filterRecipes('lunch', this)">
+        🍱 Lunch
+    </button>
+
+    <button class="filter-btn" onclick="filterRecipes('snacks', this)">
+        🥪 Snacks
+    </button>
+
+    <button class="filter-btn" onclick="filterRecipes('healthy', this)">
+        🥗 Healthy Food
+    </button>
+
+</div>
+
+<div class="recipes-container">
+
+    <!-- Vegetable Salad -->
+    <div class="recipe-card" data-category="healthy">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500" alt="Vegetable Salad">
+        <div class="recipe-info">
+            <span>15 Minutes</span>
+            <h3>🥗 Vegetable Salad</h3>
+            <p>Fresh and healthy vegetable salad.</p>
+            <button onclick="showRecipe('salad')">View Recipe</button>
+            <button onclick="toggleFavourite('salad')" class="fav-btn">❤️ Favourite</button>
+        </div>
+    </div>
+
+    <!-- Fruit Salad -->
+    <div class="recipe-card" data-category="healthy">
+        <img src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=500" alt="Fruit Salad">
+        <div class="recipe-info">
+            <span>10 Minutes</span>
+            <h3>🍎 Fruit Salad</h3>
+            <p>Fresh fruits full of vitamins and nutrients.</p>
+            <button onclick="showRecipe('fruit')">View Recipe</button>
+            <button onclick="toggleFavourite('fruit')" class="fav-btn">❤️ Favourite</button>
+        </div>
+    </div>
+
+    <!-- Healthy Sandwich -->
+    <div class="recipe-card" data-category="snacks">
+        <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500" alt="Healthy Sandwich">
+        <div class="recipe-info">
+            <span>15 Minutes</span>
+            <h3>🥪 Healthy Sandwich</h3>
+            <p>A tasty sandwich with fresh vegetables.</p>
+            <button onclick="showRecipe('sandwich')">View Recipe</button>
+            <button onclick="toggleFavourite('sandwich')" class="fav-btn">❤️ Favourite</button>
+        </div>
+    </div>
+
+    <!-- Oats Breakfast -->
+    <div class="recipe-card" data-category="breakfast">
+        <img src="https://images.unsplash.com/photo-1517093157656-b9eccef91cb1?w=500" alt="Oats Breakfast">
+        <div class="recipe-info">
+            <span>10 Minutes</span>
+            <h3>🥣 Oats Breakfast</h3>
+            <p>A nutritious breakfast with oats and fruits.</p>
+            <button onclick="showRecipe('oats')">View Recipe</button>
+            <button onclick="toggleFavourite('oats')" class="fav-btn">❤️ Favourite</button>
+        </div>
+    </div>
+
+    <!-- Healthy Breakfast Bowl -->
+    <div class="recipe-card" data-category="breakfast">
+        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500" alt="Healthy Breakfast Bowl">
+        <div class="recipe-info">
+            <span>20 Minutes</span>
+            <h3>🍓 Healthy Breakfast Bowl</h3>
+            <p>A delicious breakfast with fruits and grains.</p>
+            <button onclick="showRecipe('bowl')">View Recipe</button>
+            <button onclick="toggleFavourite('bowl')" class="fav-btn">❤️ Favourite</button>
+        </div>
+    </div>
+
+    <!-- Nutritious Veg Meal -->
+    <div class="recipe-card" data-category="lunch">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500" alt="Nutritious Veg Meal">
+        <div class="recipe-info">
+            <span>30 Minutes</span>
+            <h3>🥘 Nutritious Veg Meal</h3>
+            <p>A balanced meal with vegetables and healthy foods.</p>
+            <button onclick="showRecipe('meal')">View Recipe</button>
+            <button onclick="toggleFavourite('meal')" class="fav-btn">❤️ Favourite</button>
+        </div>
+    </div>
+
+</div>
+
+
+    <div id="recipeResult"></div>
+
+<!-- Water Streak Counter -->
+
+<div class="water-streak">
+
+    <h2>🔥 Water Goal Streak</h2>
+
+    <div class="streak-container">
+
+        <div class="streak-box">
+            <h3>🔥 Current Streak</h3>
+            <h1 id="currentStreak">0</h1>
+            <p>Days</p>
+        </div>
+
+        <div class="streak-box">
+            <h3>🏆 Best Streak</h3>
+            <h1 id="bestStreak">0</h1>
+            <p>Days</p>
+        </div>
+
+    </div>
+
+</div>
+
+    </div>
+</section>
+
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+
+    <h2>Contact Us</h2>
+    <p class="section-desc">Have questions? Send us a message.</p>
+
+    <div class="contact-box">
+
+        <form id="contactForm">
+
+            <label>Your Name</label>
+            <input type="text" id="contactName" placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="contactEmail" placeholder="Enter your email" required>
+
+            <label>Subject</label>
+            <input type="text" id="contactSubject" placeholder="Enter subject" required>
+
+            <label>Your Message</label>
+            <textarea id="contactMessage" placeholder="Write your message..." required></textarea>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+
+        <div id="contactResult"></div>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+
+    <h2>Nutri<span>Life.</span></h2>
+
+    <p>Eat Smart, Live Better!</p>
+
+    <div class="footer-links">
+        <a href="#">Home</a>
+        <a href="#nutrition">Nutrition</a>
+        <a href="#diet">Diet Plans</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <p class="copyright">
+        © 2026 NutriLife. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+    <section id="account" class="account-section">
+    <div class="account-box">
+        <h1 class="brand-name">NutriLife</h1>
+<p class="brand-tagline">EAT SMART, LIVE BETTER</p>
+        <h2 id="formTitle">Login</h2>
+        <p>Welcome to NutriLife</p>
+
+        <form id="accountForm">
+            <input type="text" id="userName"
+                placeholder="Full Name" style="display:none;">
+
+            <input type="email" id="userEmail"
+                placeholder="Email Address" required>
+
+            <input type="password" id="userPassword"
+                placeholder="Password" required>
+
+            <button type="submit" id="submitBtn">Login</button>
+        </form>
+
+        <p id="switchText">
+            Don't have an account?
+            <a href="#account" id="switchBtn">Register</a>
+        </p>
+
+        <p id="accountMessage"></p>
+    </div>
+</section>
+
+
+<!-- USER DASHBOARD -->
+<section id="dashboard" class="dashboard-section" style="display:none;">
+
+    <div class="dashboard-container">
+
+        <h1>🌿 NutriLife Dashboard</h1>
+        <h2 id="welcomeUser">Welcome, User! 👋</h2>
+        <p>Eat Smart, Live Better.</p>
+
+        <div class="dashboard-cards">
+
+    <!-- BMI Card -->
+    <div class="dashboard-card" onclick="openBMI()">
+        <h2>⚖️</h2>
+        <h3>BMI Calculator</h3>
+        <p>Check your BMI</p>
+        <button type="button">Open Calculator</button>
+    </div>
+
+    <!-- Calories Card -->
+    <div class="dashboard-card" onclick="openCalories()">
+        <h2>🔥</h2>
+        <h3>Calories Calculator</h3>
+        <p>Calculate your daily calories</p>
+        <button type="button">Open Calculator</button>
+    </div>
+
+    <!-- Diet Plans Card -->
+    <div class="dashboard-card" onclick="openDiet()">
+        <h2>🥗</h2>
+        <h3>Diet Plans</h3>
+        <p>Healthy meal plans</p>
+        <button type="button">View Diet Plans</button>
+    </div>
+
+    <!-- Recipes Card -->
+    <div class="dashboard-card" onclick="openRecipes()">
+        <h2>🍎</h2>
+        <h3>Recipes</h3>
+        <p>Explore healthy food</p>
+        <button type="button">View Recipes</button>
+    </div>
+
+    <!-- Water Tracker Card -->
+    <div class="dashboard-card" onclick="openWaterTracker()">
+        <h2>💧</h2>
+        <h3>Water Tracker</h3>
+        <p>Track your daily water intake</p>
+        <button type="button">Track Water</button>
+    </div>
+
+</div>
+
+<button id="logoutBtn">Logout</button>
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+<!-- Sleep Tracker -->
+<section id="sleepTracker" class="sleep-section" style="display:none;">
+
+    <div class="sleep-container">
+        <h2>🌙 Sleep Tracker</h2>
+        <p>Track your daily sleep and improve your health.</p>
+
+        <h3>Daily Sleep Goal: 8 Hours</h3>
+
+        <label>How many hours did you sleep?</label>
+        <input type="number" id="sleepHours"
+               min="0" max="24" step="0.5"
+               placeholder="Enter sleep hours">
+
+        <button onclick="saveSleep()">Save Sleep</button>
+
+        <h3 id="sleepResult">Your sleep: 0 Hours</h3>
+
+        <div class="sleep-progress">
+            <div id="sleepProgressBar"></div>
+        </div>
+
+        <h3>📅 Sleep History</h3>
+        <div id="sleepHistory"></div>
+
+        <button onclick="backToDashboard()">
+            Back to Dashboard
+        </button>
+    </div>
+
+
+
+</section>
+<!-- NutriLife AI Chatbot -->
+<div class="chatbot-container">
+    <button id="chatbotToggle" onclick="toggleChatbot()">
+        🤖 Chat with AI
+    </button>
+
+    <div id="chatbotBox" style="display:none;">
+        <h3>🤖 NutriLife AI Assistant</h3>
+
+        <div id="chatMessages">
+            <p>AI: Hello! How can I help you today?</p>
+        </div>
+
+        <input
+            type="text"
+            id="chatInput"
+            placeholder="Ask me anything..."
+        >
+
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+</body>
+</html>
